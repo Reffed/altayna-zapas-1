@@ -1,0 +1,35 @@
+/* Вариант 7 «День и ночь»: тема по времени на Алтае + переключатель */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.mode-btn { cursor: pointer; font: 600 .9rem var(--body); }
+.mode-btn .ic { display: inline-block; transition: transform .8s cubic-bezier(.4,1.6,.5,1); }
+html.day .mode-btn .ic { transform: rotate(180deg); }
+.altai-time { margin-top: 18px; font-size: .88rem; letter-spacing: .04em; color: rgba(255,246,218,.85); }
+.altai-time b { color: #E9C46A; font-weight: 600; }
+
+.clouds { position: absolute; inset: 0 0 40% 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 1s; overflow: hidden; }
+.clouds i { position: absolute; width: 340px; height: 90px; border-radius: 50%; background: rgba(255,255,255,.75); filter: blur(18px); will-change: transform; animation: cloud 70s linear infinite; }
+.clouds i:nth-child(1) { top: 14%; animation-delay: -10s; }
+.clouds i:nth-child(2) { top: 30%; width: 240px; height: 60px; opacity: .7; animation-duration: 95s; animation-delay: -50s; }
+.clouds i:nth-child(3) { top: 8%; width: 420px; height: 110px; opacity: .55; animation-duration: 120s; animation-delay: -80s; }
+@keyframes cloud { from { transform: translateX(-450px); } to { transform: translateX(calc(100vw + 450px)); } }
+
+/* день */
+html.day .hero .bg { background-image: url(../img/photo/glacier-river.webp); background-position: center 40%; filter: saturate(1.05); }
+html.day .hero .bg::after { background: linear-gradient(180deg, rgba(18,44,84,.62) 0%, rgba(18,44,84,.28) 40%, rgba(18,44,84,.2) 66%, var(--page) 100%); }
+html.day #stars, html.day .aurora { opacity: 0; }
+#stars, .aurora { transition: opacity 1s; }
+html.day .clouds { opacity: 1; }
+html.day .moon { top: 13%; right: 10%; width: 130px; height: 130px;
+  background: radial-gradient(circle at 45% 42%, #FFFFF4 0%, #FFF0B8 42%, #FFC95A 75%);
+  box-shadow: 0 0 70px 28px rgba(255,214,110,.55), 0 0 220px 90px rgba(255,236,170,.28); }
+html.day .hero h1 { color: #FFFFFF; text-shadow: 0 4px 30px rgba(10,30,60,.45); }
+html.day .hero .eyebrow, html.day .rotator { color: #FFE39A; }
+html.day .hero .content { text-shadow: 0 2px 16px rgba(10,30,60,.55); }
+html.day .hero .front svg path:first-child { fill: #DDE6F2; opacity: .45; }
+html.day .mist i { opacity: .7; }
+html.day .wish-hint { color: rgba(255,255,255,.85); }
+html.day .panorama .pbg { background-image: url(../img/photo/three-lakes.webp); }
+html.day .berries .fireflies i { background: #F2B53A; }
+@media (max-width: 560px) { html.day .moon { width: 58px; height: 58px; top: 11%; right: 7%; } html.day .hero .bg::after { background: linear-gradient(180deg, rgba(18,44,84,.7) 0%, rgba(18,44,84,.45) 45%, rgba(18,44,84,.3) 70%, var(--page) 100%); } .clouds i { width: 200px; height: 60px; } }
+@media (prefers-reduced-motion: reduce) { .clouds i { animation: none; } }
+.cr-d { display: none; } html.day .cr-d { display: block; } html.day .cr-n { display: none; }

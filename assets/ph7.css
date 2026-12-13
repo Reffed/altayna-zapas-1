@@ -1,0 +1,6 @@
+/* Вариант 7 «День и ночь»: фото бренда. ОСНОВНОЙ сайт: по умолчанию день; ночь — переключателем (Чуйский тракт в сумерках) */
+html.day .hero .bg { background-image: url(../img/photo/multa-stones.webp); background-position: center 60%; }
+@media (max-aspect-ratio: 4/5) { html.day .hero .bg { background-image: url(../img/photo/aktash-pass.webp); background-position: center 70%; } }
+html.day .panorama .pbg { background-image: url(../img/photo/three-lakes.webp); }
+.altai-time { display: none; }
+html.night .panorama .pbg { background-image: url(../img/photo/chuya-clouds.webp); }

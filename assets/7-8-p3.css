@@ -1,0 +1,24 @@
+/* п.3 «Сайт.docx» — дневная пасхалка (птица-кратка / солнечный блик) */
+
+/* птица: тёмный силуэт вдалеке на светлом небе, машет крыльями и планирует */
+.p3-bird { position: fixed; left: 0; top: 0; width: 30px; height: 16px; margin: -8px 0 0 -15px; z-index: 60; pointer-events: none; will-change: transform, opacity; }
+.p3-bird svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.p3-bird path { fill: none; stroke: #2A333D; stroke-opacity: .78; stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round;
+  transform-box: fill-box; transform-origin: 50% 65%; animation: p3-flap var(--fl, 2.1s) ease-in-out infinite; }
+@keyframes p3-flap {             /* три взмаха — потом парит */
+  0%, 48%, 100% { transform: scaleY(1); }
+  8%, 24%, 40% { transform: scaleY(-.45); }
+  16%, 32% { transform: scaleY(1); }
+  70% { transform: scaleY(.85) rotate(-3deg); }
+}
+
+/* солнечный блик: мягкое тёплое свечение + тонкие лучи, без мультяшности */
+.p3-glare { position: fixed; width: 260px; height: 260px; z-index: 60; pointer-events: none; mix-blend-mode: screen; }
+.p3-glare i { position: absolute; inset: 0; border-radius: 50%; }
+.p3-glare .core { background: radial-gradient(circle, rgba(255,252,238,.95) 0, rgba(255,240,200,.65) 9%, rgba(255,222,150,.28) 26%, rgba(255,214,140,0) 60%); }
+.p3-glare .rays { background: repeating-conic-gradient(from 8deg, rgba(255,244,214,.55) 0 1.2deg, rgba(255,244,214,0) 1.2deg 24deg);
+  -webkit-mask: radial-gradient(circle, #000 0, rgba(0,0,0,.6) 22%, transparent 62%); mask: radial-gradient(circle, #000 0, rgba(0,0,0,.6) 22%, transparent 62%);
+  animation: p3-rays 1.3s linear; }
+@keyframes p3-rays { to { transform: rotate(14deg); } }
+.p3-ghost { position: fixed; z-index: 59; pointer-events: none; border-radius: 50%; transform: translate(-50%, -50%); mix-blend-mode: screen;
+  background: radial-gradient(circle, var(--c) 0, var(--c) 55%, transparent 72%); }

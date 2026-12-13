@@ -1,0 +1,67 @@
+/* 7.8 «Правки» — рабочая версия под документ «Сайт.docx». Основа — №7.
+   п.1 Интро: белый логотип на чёрном → фон светлеет в туман → птичка-кратка над «Й» летит на зрителя и уносит туман */
+
+/* пока скрипт не загрузился — сразу чёрный экран, чтобы сайт не мелькнул */
+html.intro body::before { content: ''; position: fixed; inset: 0; z-index: 399; background: #050608; }
+html.intro.x78-ready body::before { display: none; }
+html.intro { overflow: hidden; }
+
+.x78 { position: fixed; inset: 0; z-index: 400; overflow: hidden; cursor: pointer; }
+.x78 .x78-dark { position: absolute; inset: 0; background: #050608; transition: opacity 1.4s ease; }
+.x78 .x78-mist { position: absolute; inset: 0;   /* туман-подложка всегда под чёрным: чёрное тает — проступает туман */
+  background: radial-gradient(85% 75% at 50% 45%, #B9C3CB 0%, #8E9BA7 55%, #6C7986 100%); }
+.x78.s2 .x78-dark { opacity: 0; }
+.x78.go .x78-mist { opacity: 0; transition: opacity 2s ease .1s; }
+
+/* слои тумана (свои текстуры из 7.7): появляются, «дышат», потом расходятся в стороны */
+.x78 .x78-f { position: absolute; width: 150vw; height: 150vh; left: var(--x); top: var(--y); opacity: 0;
+  transition: transform 2.6s cubic-bezier(.45,0,.2,1), opacity 1.4s ease; will-change: transform, opacity; }
+.x78 .x78-f i { position: absolute; inset: 0; background-position: center; background-size: 100% 100%; background-repeat: no-repeat;
+  filter: blur(var(--bl, 6px)); animation: x78-breathe var(--t, 9s) ease-in-out infinite alternate; will-change: transform; }
+@keyframes x78-breathe { from { transform: translate3d(-3%, 0, 0) scale(1); } to { transform: translate3d(3%, -2%, 0) scale(1.08); } }
+.x78.s2 .x78-f { opacity: var(--o, .6); }
+.x78.go .x78-f { transform: translate3d(var(--dx), var(--dy), 0) scale(1.5); opacity: 0; transition: transform 2.6s cubic-bezier(.45,0,.2,1), opacity 2s ease .3s; }
+
+/* логотип — белые линии рисуются «пером» */
+.x78-logo { position: absolute; left: 50%; top: 47%; width: min(560px, 74vw); transform: translate(-50%, -50%); z-index: 2; overflow: visible;
+  transition: opacity 1.1s ease, filter 1.1s ease, transform 1.4s ease; }
+.x78-logo path { fill: none; stroke: #FFFFFF; stroke-width: 5.4; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s cubic-bezier(.6,0,.25,1); }
+.x78.s1 .x78-logo path { stroke-dashoffset: 0; }
+.x78.s2 .x78-logo { filter: drop-shadow(0 0 14px rgba(40,50,62,.45)); }
+.x78-logo .bird { stroke-dasharray: none; stroke-dashoffset: 0; stroke-width: 5.6; opacity: 0; transition: opacity .5s ease; }
+.x78.s1b .x78-logo .bird { opacity: 1; }
+.x78.fly .x78-logo .bird { opacity: 0; transition: none; }
+.x78.fly .x78-logo { opacity: 0; filter: blur(8px); transform: translate(-50%, -50%) scale(1.04); }
+
+/* птичка, которая летит на зрителя: элемент изначально огромный (чёткий вектор), уменьшен трансформом */
+.x78-bird { position: absolute; z-index: 3; left: 50%; top: 50%; width: 170vmax; aspect-ratio: 35 / 18; margin: calc(-170vmax * 18 / 35 / 2) 0 0 -85vmax;
+  pointer-events: none; opacity: 0; will-change: transform, opacity; }
+.x78-bird svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.x78-bird path { fill: none; stroke: #FFFFFF; stroke-width: 5.6; stroke-linecap: round; stroke-linejoin: round; vector-effect: none;
+  transform-box: fill-box; transform-origin: 50% 60%; }
+.x78.fly .x78-bird path { animation: x78-flap .62s ease-in-out 2 .15s; }
+@keyframes x78-flap { 0%, 100% { transform: scaleY(1); } 45% { transform: scaleY(.62); } }
+
+.x78-skip { position: absolute; z-index: 4; right: 24px; bottom: 22px; background: none; border: 0; color: rgba(255,255,255,.55);
+  font: .78rem var(--body); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: opacity .5s; }
+.x78-skip:hover { color: #FFF; }
+.x78.go .x78-skip { opacity: 0; }
+
+/* сайт под туманом: первый экран размыт и проявляется вместе с рассеиванием */
+.hero .bg { transition: filter 2.6s ease; }
+html.intro .hero .bg { filter: blur(14px) brightness(.8); }
+.hero .content { transition: opacity 1.4s ease .3s, transform 1.4s ease .3s; }
+html.intro .hero .content { opacity: 0; transform: translateY(24px); }
+html.intro .header { opacity: 0; }
+.header { transition: opacity 1.2s ease .5s; }
+
+@media (max-width: 560px) { .x78 .x78-f { width: 260vw; height: 130vh; } .x78-logo { width: 82vw; } }
+
+/* п.2 Падающая звезда: тонкий светящийся след вдоль пути, постепенно гаснет (полёт замедлен в fx.js через build7x) */
+.wish-trail { position: fixed; width: 493px; height: 1px; margin-top: -.5px; transform-origin: 0 50%; z-index: 94; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255,240,200,0) 0%, rgba(255,240,200,.35) 45%, rgba(255,246,218,.85) 100%);
+  box-shadow: 0 0 6px 1px rgba(255,226,150,.45); border-radius: 1px; }
+
+/* п.3 Днём падающих звёзд нет — и подсказки «загадайте желание» тоже */
+html.day .wish-hint { display: none; }
